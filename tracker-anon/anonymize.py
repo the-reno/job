@@ -134,6 +134,8 @@ _bp = os.path.join(DST, "build.py")
 _src = open(_bp, encoding="utf-8").read().replace(
     "/home/hatch/workspace/tracker-html/Job Applications Tracker - HTML Copy.html",
     "/home/hatch/workspace/tracker-anon/Job Applications Tracker - HTML Copy (Anonymized).html").replace(
-    "e.g. $180,000 - $220,000", "e.g. $100 - $100")
+    "e.g. $180,000 - $220,000", "e.g. $100 - $100").replace(
+    'COMPANY_ALIASES = {"Citi": "Citibank (Citi)"}',
+    'COMPANY_ALIASES = {"Northbridge": "Northbridge Bank"}')
 open(_bp, "w", encoding="utf-8").write(_src)
 print("DONE")

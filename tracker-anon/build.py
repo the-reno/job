@@ -53,7 +53,10 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun",
           "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
 # Application company names that differ from the Companies tab name.
-COMPANY_ALIASES = {"Citi": "Citibank (Citi)"}
+# (Anonymized: real alias was {"Citi": "Citibank (Citi)"}; the short
+# "Northbridge" in Applications must map to "Northbridge Bank" in
+# Companies, or those applications never become Daily Check positions.)
+COMPANY_ALIASES = {"Northbridge": "Northbridge Bank"}
 
 REPORT = []
 
