@@ -28,6 +28,7 @@ files = [
     {"path": "tracker-anon/patch_demo.py", "content": read(f"{DST}/patch_demo.py")},
     {"path": "tracker-anon/patch_v2.py", "content": read(f"{DST}/patch_v2.py")},
     {"path": "tracker-anon/patch_v3.py", "content": read(f"{DST}/patch_v3.py")},
+    {"path": "tracker-anon/patch_v4.py", "content": read(f"{DST}/patch_v4.py")},
     {"path": "tracker-anon/page-feedback-notes.md", "content": read(f"{DST}/page-feedback-notes.md")},
     {"path": "tracker-anon/sheet-Applications.json", "content": read(f"{DST}/sheet-Applications.json")},
     {"path": "tracker-anon/sheet-Companies.json", "content": read(f"{DST}/sheet-Companies.json")},
