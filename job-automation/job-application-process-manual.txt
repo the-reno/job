@@ -1,0 +1,69 @@
+Job Application Process Manual
+Rafael Reno — kept in the Job Application Automation folder, Google Drive
+Created December 4, 2026
+
+PURPOSE
+One standard process for every application, so each new position follows the same steps and nothing is redone from scratch.
+
+THE WORKFLOW
+1. Find a position that fits (LatAm rates and FX sales, structuring, corporate risk solutions, and closely related roles).
+2. Always use the original posting on the company's own website as the source of record, even when the role was first seen on LinkedIn or Simplify. Save the company's own link in the tracker and in the position sheet in this folder.
+3. Tailor the resume from the master resume in this folder, following the resume standard below. Save one file per position in this folder.
+4. Add the position to the Job Applications Tracker (company, role, date found, status, salary, next step, and the resume for that position, with its Open resume button).
+5. Prepare the application on the company's site: log in with the saved vault login, upload the tailored resume, fill the form, and stop at the final review. Nothing is submitted by the assistant.
+6. Rafael reviews, answers the personal questions listed in the site playbook, signs where required, and submits.
+7. Update the tracker status after submission and watch email for the confirmation and any replies.
+
+RESUME STANDARD (settled December 4, 2026, from the approved Goldman Sachs resume)
+- One file per position, named: Rafael Reno - [Company] - [Role] - Resume
+- Reverse chronological order.
+- Company on the left, with place and dates at the end of the header line; the role underneath.
+- One uniform font and size throughout; no line is shrunk to fit.
+- Round bullet dots, not hyphens.
+- No em dashes anywhere; use commas or periods.
+- Accented characters only in Rafael Renó; all other words unaccented (for example Sao Paulo).
+- PDF author is Rafael Renó only, with no other creator or tool mentions.
+- ANZ title: Associate Director, Corporate Sales, Global Markets.
+- Brief Ironman and New York City Marathon lines stay at the end.
+- Process rule: every tailored resume follows the exact same process as the approved Goldman Sachs resume and is checked page by page against that Goldman PDF before delivery. No exceptions.
+
+LOGINS AND THE VAULT
+- Company career-site logins are saved in Muse's secure vault. Passwords never appear in this manual or in chat.
+- Goldman Sachs: sign-in uses email plus a one-time code, so there is no password to store.
+- SMBC (SuccessFactors): login saved in the vault on December 4, 2026; it fills automatically on the next SMBC application.
+
+STANDARD FACTS USED ON FORMS
+- Name: Rafael Reno (Rafael Renó on documents)
+- Email: rafatreno@gmail.com
+- Phone: +1 (201) 744-0240
+- Address on file: 515 Grove St, Westfield, NJ 07090, USA
+- Work authorization: authorized to work in the United States; does not require sponsorship now or in the future.
+- Employment dates (as entered on the SMBC profile):
+  ANZ, Associate Director, Corporate Sales, Global Markets: February 10, 2024 to September 21, 2026
+  PMC Treasury, Risk Management Consultant: September 5, 2022 to September 4, 2023
+  Delta National Bank, Private Banker: February 1, 2022 to September 2, 2022
+  MUFG Bank, Structuring and Sales: August 1, 2011 to August 1, 2021
+  HSBC: earlier role, before MUFG (add exact title and dates to the profile when a form requires them)
+- Education: Master's degree, Mathematics, Universidade de Sao Paulo (USP)
+- Languages: Portuguese fluent, English fluent, Spanish intermediate
+
+STANDARD ANSWERS TO COMMON APPLICATION QUESTIONS
+Given by Rafael on December 4, 2026, during the SMBC application. Reuse these on future applications at any company when the same questions appear; only the company name changes.
+- How did you hear about this position? Website (the company's careers website)
+- Were you previously employed by this company? No
+- Do you have relatives, or a significant other, employed by this company? No
+- Have you been considered for a position with this company before? No — but check his application history for that company first (for example, he had applied to Goldman Sachs before, in July 2026, so there the answer would be Yes)
+- Salary expectations: use the salary range posted in the job description for that role
+- Are you subject to a notice period? No
+- Are you willing to travel? Yes
+- Typed signature: Rafael Reno
+
+SITE PLAYBOOK: SMBC (SuccessFactors, career8.successfactors.com)
+- First application prepared December 4, 2026: Vice President, Corporate Risk Solutions Strategy, New York, requisition 8660. Draft saved, left unsubmitted for Rafael's review.
+- The candidate profile carries over to future SMBC applications: contact details, work history, education, languages, and the uploaded documents stay on file. A repeat application mainly needs the new tailored resume and the job-specific questions.
+- Questions only Rafael can answer (required on the SMBC form): how he heard about the position, previous employment by SMBC, relatives or significant other at SMBC, whether he has been considered for an SMBC position before, salary expectations, notice period, willingness to travel, and the typed signature.
+- Watch item: the profile showed ANZ as current employer; set it to prior employer with the end date September 21, 2026.
+
+SITE PLAYBOOKS TO COME
+- Morgan Stanley (Workday) and First Citizens Bank (own careers site): resumes were tailored on December 4, 2026 and are in this folder. Their playbooks will be added when those applications are prepared.
+- Many banks share the same platforms (Workday, SuccessFactors, iCIMS, Taleo), so a playbook for one bank usually speeds up the next bank on the same platform.
