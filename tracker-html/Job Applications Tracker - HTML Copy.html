@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Job Applications Tracker</title>
+<style>
+:root{--bg:#0c0e11;--panel:#14171c;--panel2:#191d24;--inset:#101318;--border:#262c36;--text:#e9ebee;--muted:#98a1ad;--faint:#6b7480;--accent:#8fb4ec;--btn:#bcd4f7;--btntext:#12233f;}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:14px/1.45 -apple-system,"Segoe UI",Roboto,Inter,Arial,sans-serif}
+a{color:var(--accent);text-decoration:none}
+button,input,select,textarea{font:inherit}
+a:hover{text-decoration:underline}
+.topbar{display:flex;align-items:center;gap:10px;padding:12px 18px;border-bottom:1px solid var(--border)}
+.topbar .logo{width:18px;height:18px;border:1.5px solid var(--muted);border-radius:4px;display:inline-block}
+.topbar h1{font-size:16px;margin:0;font-weight:600}
+.topbar .snap{margin-left:auto;color:var(--faint);font-size:12px}
+.tabs{display:flex;gap:26px;padding:14px 18px 0}
+.tab{padding:8px 14px;border:1px solid transparent;border-radius:8px;color:var(--text);cursor:pointer;font-size:15px;background:none}
+.tab.active{border-color:var(--accent);background:rgba(120,160,230,.08)}
+.wrap{padding:14px 18px 26px}
+.toolbar{display:flex;gap:12px;align-items:center;margin-bottom:12px;flex-wrap:wrap}
+.toolbar input[type=text],.toolbar select{background:var(--inset);border:1px solid var(--border);color:var(--text);border-radius:8px;padding:9px 12px;font-size:14px}
+.toolbar input[type=text]{width:300px}
+.spacer{flex:1}
+.btn{background:var(--btn);color:var(--btntext);border:none;border-radius:8px;padding:9px 16px;font-size:14px;cursor:pointer;font-weight:500}
+.btn.ghost{background:var(--panel2);color:var(--text);border:1px solid var(--border)}
+.btn.danger{background:none;color:#e06c5f;border:1px solid #5a2e29}
+.split{display:flex;gap:0;align-items:flex-start}
+.listpane{flex:1;min-width:0;border:1px solid var(--border);border-radius:10px;background:var(--panel);overflow:hidden}
+table{width:100%;border-collapse:collapse}
+th{font-size:13px;color:var(--muted);text-align:left;padding:10px 12px;border-bottom:1px solid var(--border);font-weight:500;white-space:nowrap}
+td{padding:11px 12px;border-bottom:1px solid #1d222a;vertical-align:top}
+tr.sel td{background:#1b2740}
+tr.row{cursor:pointer}
+tr.row:hover td{background:#171c26}
+tr.sel:hover td{background:#1b2740}
+.frow select{width:100%;background:var(--inset);border:1px solid var(--border);color:var(--muted);border-radius:6px;padding:5px 6px;font-size:13px}
+.pill{display:inline-block;padding:2px 10px;border-radius:20px;font-size:12px;white-space:nowrap}
+.pill.Submitted{background:#123324;color:#3fb96f;border:1px solid #1e5c38}
+.pill.ResumeTailored{background:#3d2408;color:#f0a832;border:1px solid #6e4a12}
+.pill.ApplicationPrepared{background:#40200a;color:#f07f2e;border:1px solid #7a3c10}
+.pill.Found{background:#232c3d;color:#9db4d8;border:1px solid #35445e}
+.pill.Closed{background:#26262a;color:#9a9aa2;border:1px solid #3a3a40}
+.pill.Interview{background:#1d2c4d;color:#7aa5ec;border:1px solid #2f4a7d}
+.detail{width:390px;flex:none;margin-left:16px;border:1px solid var(--border);border-radius:10px;background:var(--panel);padding:16px}
+.detail h2{font-size:17px;margin:0 0 10px;line-height:1.35}
+.detail .srow{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.detail .sdate{margin-left:auto;color:var(--muted);font-size:13px}
+.kv{margin:10px 0}
+.kv .k{color:var(--muted);font-size:13px;margin-bottom:4px}
+.box{background:var(--inset);border:1px solid var(--border);border-radius:8px;padding:8px 11px;min-height:36px}
+.dates{display:flex;gap:10px}
+.dates .kv{flex:1}
+.small{font-size:13px}
+.muted{color:var(--muted)}
+textarea.box{width:100%;color:var(--text);font:inherit;resize:vertical;min-height:64px}
+.detail .actions{display:flex;gap:10px;margin-top:14px}
+.editlink{color:var(--accent);font-size:13px;cursor:pointer;margin-top:8px;display:inline-block}
+/* Daily check */
+.dc{display:flex;gap:0;align-items:flex-start}
+.companies{width:300px;flex:none;border-right:1px solid var(--border);padding-right:14px}
+.comp{display:flex;justify-content:space-between;align-items:center;padding:9px 10px;border-radius:8px;cursor:pointer;color:var(--text)}
+.comp:hover{background:#151a21}
+.comp.sel{background:#1b2740;border:1px solid #33507e}
+.comp .cnt{background:#232a35;color:#aeb9c6;border-radius:12px;padding:0 9px;font-size:12px}
+.comp.sel .cnt{background:#2c4a75;color:#cfe0f7}
+.dcpanel{flex:1;padding-left:18px;min-width:0}
+.dcpanel h2{font-size:19px;margin:2px 0 4px;display:flex;align-items:baseline;gap:12px}
+.dcpanel h2 .portal{font-size:13px;font-weight:400;margin-left:auto}
+.loginrow{font-size:13px;color:var(--muted);display:flex;gap:8px;align-items:center;margin-bottom:6px}
+.savedpill{background:#123324;color:#3fb96f;border:1px solid #1e5c38;border-radius:12px;padding:0 8px;font-size:11px}
+.notpill{background:#2a2d33;color:#9a9aa2;border:1px solid #3a3a40;border-radius:12px;padding:0 8px;font-size:11px}
+.secthead{display:flex;align-items:center;gap:10px;margin:16px 0 8px;font-weight:600}
+.secthead .cnt{background:#232a35;color:#aeb9c6;border-radius:12px;padding:0 9px;font-size:12px;font-weight:400}
+.secthead .right{margin-left:auto;font-weight:400;font-size:13px}
+.poswrap{display:flex;gap:16px;align-items:flex-start}
+.postable{flex:1;border:1px solid var(--border);border-radius:10px;background:var(--panel);overflow:hidden;max-width:640px}
+.posdetail{width:400px;flex:none;border:1px solid var(--border);border-radius:10px;background:var(--panel);padding:14px 16px}
+.posdetail h3{margin:0 0 12px;font-size:16px;line-height:1.35}
+.grid2{display:flex;gap:12px}
+.grid2 .kv{flex:1}
+.posactions{display:flex;gap:14px;align-items:center;margin-top:12px;font-size:13.5px}
+.posactions .btn{padding:6px 12px;font-size:13px}
+.addpos{margin-top:22px;max-width:700px}
+.addpos .grid2 .kv input{width:100%;background:var(--inset);border:1px solid var(--border);color:var(--text);border-radius:8px;padding:9px 11px;font-size:14px}
+.notesbox{max-width:700px;color:var(--muted)}
+.hidden{display:none}
+@media print{.tab,.toolbar .btn{display:none}}
+</style></head>
+<body>
+<div class="topbar"><span class="logo"></span><h1>Job Applications Tracker</h1><span class="snap">HTML snapshot &middot; December 9, 2026 &middot; read-only copy of the tracker</span></div>
+<div class="tabs">
+ <button class="tab active" id="tab-apps" onclick="showView('apps')">Applications</button>
+ <button class="tab" id="tab-dc" onclick="showView('dc')">Daily Check</button>
+</div>
+
+<div class="wrap" id="view-apps">
+ <div class="toolbar">
+  <input type="text" id="appsearch" placeholder="Search company, area, position..." oninput="renderApps()">
+  <select id="apparea" onchange="renderApps()"><option value="">All areas</option></select>
+  <div class="spacer"></div>
+  <button class="btn ghost">Columns</button>
+  <button class="btn">Add application</button>
+ </div>
+ <div class="split">
+  <div class="listpane"><table>
+   <thead><tr><th style="width:16%">Company</th><th style="width:15%">Area</th><th>Position</th><th style="width:11%">Date</th><th style="width:13%">Status</th></tr>
+   <tr class="frow"><td><select id="f-company" onchange="renderApps()"><option>All</option></select></td><td><select id="f-area" onchange="renderApps()"><option>All</option></select></td><td></td><td><select id="f-date" onchange="renderApps()"><option>All</option></select></td><td><select id="f-status" onchange="renderApps()"><option>All</option></select></td></tr></thead>
+   <tbody id="apps-body"></tbody>
+  </table></div>
+  <div class="detail" id="app-detail"></div>
+ </div>
+</div>
+
+<div class="wrap hidden" id="view-dc">
+ <div class="dc">
+  <div class="companies" id="companies"></div>
+  <div class="dcpanel" id="dcpanel"></div>
+ </div>
+</div>
+
+<script>
+const DATA = {"companies": [{"name": "Anthropic", "url": "https://www.anthropic.com/careers", "login": "Not set up", "notes": "", "last_checked": "07 Dec 2026", "count": 1, "id": 1}, {"name": "Balyasny Asset Management (BAM)", "url": "https://bambusdev.my.site.com/s/", "login": "Not set up", "notes": "Careers listing on Salesforce Experience Cloud, 134 open roles at Dec 9, 2026 check. Added Dec 9, 2026.", "last_checked": "09 Dec 2026", "count": 0, "id": 2}, {"name": "Bank of America", "url": "https://careers.bankofamerica.com/en-us/job-search", "login": "Not set up", "notes": "Careers job search page. Added Dec 9, 2026.", "last_checked": "09 Dec 2026", "count": 0, "id": 3}, {"name": "CastleOak Securities", "url": "https://job-boards.greenhouse.io/castleoaksecurities", "login": "Not set up", "notes": "Boutique investment bank / broker-dealer. Careers board is Greenhouse (no account needed). Added Dec 9, 2026 from a LinkedIn posting Rafa shared.", "last_checked": "09 Dec 2026", "count": 1, "id": 4}, {"name": "Citibank (Citi)", "url": "https://jobs.citi.com", "login": "Saved", "notes": "", "last_checked": "07 Dec 2026", "count": 8, "id": 5}, {"name": "Corpay", "url": "https://jobs.dayforcehcm.com/en-US/corpay/CANDIDATEPORTAL", "login": "Not set up", "notes": "Cross-border payments and FX risk management company. Careers portal is Dayforce; applications offer Apply without an Account. Added Dec 9, 2026 from a LinkedIn link Rafa shared.", "last_checked": "09 Dec 2026", "count": 1, "id": 6}, {"name": "Curtiss-Wright", "url": "https://curtisswright.wd1.myworkdayjobs.com/en-US/CW_External_Career_Site", "login": "Not set up", "notes": "", "last_checked": "07 Dec 2026", "count": 1, "id": 7}, {"name": "Customers Bank", "url": "https://customersbank.wd1.myworkdayjobs.com/en-US/customersbankcareers", "login": "Not set up", "notes": "Careers listing on Workday. Added Dec 9, 2026.", "last_checked": "09 Dec 2026", "count": 0, "id": 8}, {"name": "Deutsche Bank", "url": "https://careers.db.com/professionals/search-roles/", "login": "Not set up", "notes": "", "last_checked": "08 Dec 2026", "count": 8, "id": 9}, {"name": "First Citizens Bank", "url": "https://jobs.firstcitizens.com/jobs", "login": "Saved", "notes": "", "last_checked": "04 Dec 2026", "count": 1, "id": 10}, {"name": "Goldman Sachs", "url": "https://higher.gs.com/roles", "login": "Not set up", "notes": "", "last_checked": "08 Dec 2026", "count": 2, "id": 11}, {"name": "HSBC", "url": "https://portal.careers.hsbc.com/careers?location=united%20states", "login": "Not set up", "notes": "Careers portal on Eightfold; US-filtered listing (43 US jobs at Dec 9, 2026 check). Main hsbc.com/careers blocked in the cloud browser. Added Dec 9, 2026.", "last_checked": "09 Dec 2026", "count": 0, "id": 12}, {"name": "JPMorgan", "url": "https://jpmc.fa.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/jobs", "login": "Not set up", "notes": "Candidate portal on Oracle HCM; main careers page blocked in the cloud browser, Oracle portal is the working listing page. Added Dec 9, 2026.", "last_checked": "09 Dec 2026", "count": 0, "id": 13}, {"name": "Meta", "url": "https://www.metacareers.com", "login": "Not set up", "notes": "", "last_checked": "08 Dec 2026", "count": 2, "id": 14}, {"name": "Mizuho", "url": "https://mizuho.wd1.myworkdayjobs.com/mizuhoamericas", "login": "Not set up", "notes": "", "last_checked": "08 Dec 2026", "count": 2, "id": 15}, {"name": "Morgan Stanley", "url": "https://ms.wd5.myworkdayjobs.com/External", "login": "Saved", "notes": "", "last_checked": "04 Dec 2026", "count": 1, "id": 16}, {"name": "MUFG", "url": "https://www.mufgamericas.com/careers", "login": "Not set up", "notes": "", "last_checked": "07 Dec 2026", "count": 11, "id": 17}, {"name": "Natixis", "url": "https://recrutement.natixis.com/en/our-job-offers?external=false", "login": "Not set up", "notes": "Natixis CIB careers portal (BPCE recruitment site). Added Dec 9, 2026.", "last_checked": "09 Dec 2026", "count": 2, "id": 18}, {"name": "OceanFirst Bank", "url": "https://www.oceanfirst.com", "login": "Not set up", "notes": "", "last_checked": "08 Dec 2026", "count": 1, "id": 19}, {"name": "OpenAI", "url": "https://openai.com/careers", "login": "Not set up", "notes": "", "last_checked": "08 Dec 2026", "count": 2, "id": 20}, {"name": "PNC", "url": "https://careers.pnc.com/global/en/search-results", "login": "Not set up", "notes": "Careers portal; applications run through Workday candidate profile. Added Dec 9, 2026.", "last_checked": "09 Dec 2026", "count": 0, "id": 21}, {"name": "Santander", "url": "https://santander.wd3.myworkdayjobs.com/en/SantanderCareers", "login": "Not set up", "notes": "Global careers portal on Workday, includes US roles. Added Dec 9, 2026.", "last_checked": "09 Dec 2026", "count": 0, "id": 22}, {"name": "Scotiabank", "url": "https://jobs.scotiabank.com", "login": "Not set up", "notes": "", "last_checked": "04 Dec 2026", "count": 2, "id": 23}, {"name": "SMBC", "url": "https://careers.smbcgroup.com", "login": "Saved", "notes": "", "last_checked": "08 Dec 2026", "count": 3, "id": 24}, {"name": "Standard Chartered", "url": "https://jobs.standardchartered.com", "login": "Saved", "notes": "", "last_checked": "05 Dec 2026", "count": 1, "id": 25}, {"name": "Vanguard", "url": "https://www.vanguardjobs.com/job-search-results/", "login": "Not set up", "notes": "Careers listing page, 328 live jobs at Dec 9, 2026 check. Added Dec 9, 2026.", "last_checked": "09 Dec 2026", "count": 1, "id": 26}], "positions": [[11, "", "FX-as-a-Service (FXaaS) Sales Strat, Vice President", "New York, NY", "$110,000 to $235,000", "2026-12-08", null, "https://higher.gs.com/roles/187604"], [24, "", "Global Sponsor Coverage, Vice President", "New York, NY", "$225,000", "2026-12-08", null, "https://careers.smbcgroup.com/smbc/job/New-York-Global-Sponsor-Coverage-Vice-President-NY-10172/1452967700/"], [9, "", "Senior LATAM Sales/Relationship Manager, ETFs (DWS/Xtrackers)", "New York, NY", "$150,000 - $275,000", "2026-12-04", null, "https://careers.db.com/professionals/search-roles/#/professional/job/68320"], [9, "", "US Rates Insurance Sales, Institutional Client Group Rates Sales Americas (Vice President)", "New York, NY", "$170,000 - $210,000", "2026-12-04", null, "https://careers.db.com/professionals/search-roles/#/professional/job/75655"], [9, "", "Emerging Markets Trader (Director)", "New York, NY", "$200,000 - $485,000", "2026-12-04", null, "https://careers.db.com/professionals/search-roles/#/professional/job/63117"], [9, "", "Foreign Exchange Prime Brokerage, Product Specialist (Vice President)", "New York, NY", "$170,000 - $210,000", "2026-12-04", null, "https://careers.db.com/professionals/search-roles/#/professional/job/75237"], [9, "FX Trading", "Flow FX LATAM, Global Emerging Markets Local Markets FX Trader (Director)", "New York, NY", "$200,000 - $485,000", "2026-12-04", "Resume Tailored", "https://careers.db.com/professionals/search-roles/#/professional/job/76940"], [23, "", "Associate Director, Loan Capital Markets LatAm", "New York, NY", "$215,000", "2026-12-04", "Found", "https://jobs.scotiabank.com/job/New-York-City-Associate-Director-NY-10281/608641117/"], [7, "Corporate Treasury", "Treasury Analyst, Sr (JR14158)", "Parsippany, NJ", "$75,000 to $95,000", "2026-12-07", "Submitted", "https://curtisswright.wd1.myworkdayjobs.com/en-US/CW_External_Career_Site/details/Treasury-Analyst--Sr_JR14158"], [17, "", "Derivatives/Middle Office Trade Support, Associate/AVP", "New York, NY", "$101,000 to $122,000", "2026-12-07", null, "https://mufgub.wd3.myworkdayjobs.com/en-US/MUFG-Careers/job/New-York-NY/Derivatives-Middle-Office-Trade-Support_10078050-WD"], [17, "", "Corporate & Commercial Loan Middle Office, Vice President", "Tampa, FL", "$110,000 to $139,000", "2026-12-07", null, "https://mufgub.wd3.myworkdayjobs.com/en-US/MUFG-Careers/job/Tampa-FL/Corporate---Commercial-Loan-Middle-Office--Vice-President_10080723-WD"], [17, "", "Vice President, MBS Sales", "New York, NY", "$200,000 to $240,000", "2026-12-07", null, "https://mufgub.wd3.myworkdayjobs.com/en-US/MUFG-Careers/job/New-York-NY/Vice-President--MBS-Sales_10080340-WD-1"], [17, "", "Corporate Banking Relationship Management VP/Director - Global Subsidiary Banking, EMEA Inbound Coverage", "New York, NY", "$165,000 to $250,000", "2026-12-07", null, "https://mufgub.wd3.myworkdayjobs.com/en-US/MUFG-Careers/job/New-York-NY/Corporate-Banking-Relationship-Management---Vice-President-Director---Global-Subsidiary-Banking---EMEA-Inbound-Coverage_10080508-WD"], [17, "", "CLO Structurer, Vice President", "New York, NY", "$175,000 to $225,000", "2026-12-07", null, "https://mufgub.wd3.myworkdayjobs.com/en-US/MUFG-Careers/job/New-York-NY/CLO-Structurer--Vice-President_10080081-WD-1"], [17, "", "Vice President, Treasury Relationship Manager Sales FIG", "New York, NY", "$117,000 to $190,000", "2026-12-07", null, "https://mufgub.wd3.myworkdayjobs.com/en-US/MUFG-Careers/job/New-York-NY/VP-TRM-Sales-FIG_10077345-WD-1"], [17, "", "Structured Finance Vice President - Global Financial Solutions", "New York, NY", "$182,000 to $285,000", "2026-12-07", null, "https://mufgub.wd3.myworkdayjobs.com/en-US/MUFG-Careers/job/New-York-NY/Structured-Finance-Vice-President---Global-Financial-Solutions_10078468-WD"], [17, "", "Treasury Relationship Manager, Vice President - Sponsor, Growth & Middle Market", "New York, NY", "$158,000 to $190,000", "2026-12-07", null, "https://mufgub.wd3.myworkdayjobs.com/en-US/MUFG-Careers/job/New-York-NY/Treasury-Relationship-Manager--Vice-President_10080131-WD-1"], [17, "", "Director - Global Financial Solutions", "New York, NY", "$220,000 to $350,000", "2026-12-07", null, "https://mufgub.wd3.myworkdayjobs.com/en-US/MUFG-Careers/job/New-York-NY/Director---Global-Financial-Solutions_10076559-WD"], [17, "", "Project Finance Loan Syndications, Vice President", "New York, NY", "$210,000 to $275,000", "2026-12-07", null, "https://mufgub.wd3.myworkdayjobs.com/en-US/MUFG-Careers/job/New-York-NY/Loan-Syndication--VP_10079418-WD-1"], [5, "FX Products", "FDC Account Manager, Director", "New York, NY", "$170,000 to $300,000", "2026-12-07", "Submitted", "https://jobs.citi.com/job/new-york/fdc-account-manager-director/287/102161045920"], [5, "Wealth Management", "Portfolio Construction & Analytics Brazil Lead, VP", "New York, NY", "$175,840 to $263,760", "2026-12-07", "Submitted", "https://jobs.citi.com/job/new-york/portfolio-construction-and-analytics-brazil-lead-vp-new-york/287/104090428400"], [5, "Structuring", "Fixed Income Structurer (Director; VP welcome)", "New York, NY", "$200,000 to $300,000", "2026-12-07", "Closed", "https://jobs.citi.com/job/new-york/fixed-income-structurer/287/102161042784"], [5, "FX Products", "Director, Product Management - FX Payments", "New York, NY", "$170,000 to $300,000", "2026-12-07", "Submitted", "https://jobs.citi.com/job/new-york/director-product-management-fx-payments/287/104000656560"], [5, "Corporate Banking", "Banker, Vice President - Multinationals", "New York, NY", "$200,000 to $225,000", "2026-12-07", "Submitted", "https://jobs.citi.com/job/new-york/banker-vice-president-multinationals/287/103267196912"], [5, "Trade Finance", "Payables Finance Fee Income & Infrastructure Monetization, Director", "New York, NY", "$170,000 to $300,000", "2026-12-07", "Submitted", "https://jobs.citi.com/job/new-york/payables-finance-fee-income-and-infrastructure-monetization-director/287/100386523136"], [5, "FX Sales", "Commercial Bank FX Salesperson", "New York, NY", "$175,000 to $300,000", "2026-12-07", "Submitted", "https://jobs.citi.com/job/new-york/commercial-bank-fx-salesperson/287/102646165872"], [5, "Trade Finance", "Services Global Solution Sales Senior Manager, Industrials - Director", "New York, NY", "$200,000 to $300,000", "2026-12-07", "Submitted", "https://jobs.citi.com/job/new-york/services-global-solution-sales-senior-manager-industrials-director/287/102161048720"], [1, "Corporate Treasury", "Treasury, FX Risk Management", "New York City, NY", "$300,000 to $385,000", "2026-12-07", "Resume Tailored", "https://job-boards.greenhouse.io/anthropic/jobs/5497077008"], [14, "", "Corporate Accounting Manager (Global Treasury Activities)", "Austin, TX / Menlo Park, CA", "$142,000 to $200,000", "2026-12-08", null, "https://www.metacareers.com/profile/job_details/2216851339098979/"], [14, "", "Treasury Manager, Banking Operating Model and Enablement", "Menlo Park, CA", "$149,000 to $212,000", "2026-12-08", null, "https://www.metacareers.com/profile/job_details/2029673357682776/"], [20, "", "Lead, Cash Planning & Strategic Operations", "Remote; San Francisco, CA", "", "2026-12-08", null, "https://jobs.ashbyhq.com/openai/b65bed61-32f9-470a-a857-51efc4c2cf40"], [20, "", "Head of Treasury Markets", "San Francisco, CA", "$266,000 to $295,000 + equity", "2026-12-08", null, "https://jobs.ashbyhq.com/openai"], [19, "", "CRE Commercial Lender III / Senior Relationship Manager", "Hasbrouck Heights, NJ", "$139,000 to $245,000", "2026-12-08", null, "https://myjobsny.usnlx.com/hasbrouck-heights-nj/cre-commercial-lender-iiisenior-relationship-mgr/66A4D7E25ACB421CAF810D0534020C1E/job/"], [15, "Corporate Banking", "Vice President, Global Subsidiary Coverage (Business Development VP, Transaction Banking)", "New York, NY", "$110,000 to $160,000", "2026-12-08", null, "https://mizuho.wd1.myworkdayjobs.com/en-US/mizuhoamericas/details/Business-Development-VP---Transaction-Banking_R7250"], [9, "EM Trading", "Trader, Director (GEM Financing, LatAm)", "New York, NY", "$225,000 to $485,000", "2026-12-09", null, "https://careers.db.com/professionals/search-roles/#/professional/job/63378"], [9, "EM Trading", "Trader, Vice President (GEM Financing, LatAm)", "New York, NY", "$187,500 to $307,500", "2026-12-09", null, "https://careers.db.com/professionals/search-roles/#/professional/job/63379"], [9, "Wealth Management", "Senior Relationship Manager, LATAM (Private Bank)", "New York, NY / Miami, FL", "$220,000 to $415,000", "2026-12-09", null, "https://careers.db.com/professionals/search-roles/#/professional/job/73149"], [24, "Project Finance", "Vice President, Project Finance (Latin America clients)", "New York, NY", "$148,054 to $200,000", "2026-12-09", null, "https://careers.smbcgroup.com/smbc/job/New-York-Vice-President%2C-Project-Finance-NY-10172/1453768200/"], [23, "Credit Risk", "Director, Counterparty Credit Risk, Latin America (LATAM) Lead", "New York, NY", "$185,400 to $310,600", "2026-12-09", null, "https://jobs.scotiabank.com/job/New-York-City-Director%2C-Counterparty-Credit-Risk%2C-Latin-America-%28LATAM%29-Lead%2C-Global-Risk-Management-NY-10281/607227317/"], [4, "Liquidity Solutions", "VP, Institutional Liquidity Solutions Sales", "New York, NY", "$125,000 to $175,000", "2026-12-09", "Submitted", "https://job-boards.greenhouse.io/castleoaksecurities/jobs/6214353004"], [6, "FX Sales", "Senior Sales Executive, Private Markets (Cross Border)", "New York, NY", "$118,300 to $150,000 + OTE", "2026-12-09", "Submitted", "https://jobs.dayforcehcm.com/en-US/corpay/CANDIDATEPORTAL/jobs/56921"], [18, "Project Finance", "Originator, Infra (VP or Director)", "New York, NY", "VP $190,000 to $220,000; Director $225,000 to $260,000", "2026-12-09", null, "https://recrutement.natixis.com/en/job/originator-infra-vp-or-director"], [18, "Project Finance", "Originator, Infra & Energy Finance, VP", "New York, NY", "$175,000 to $220,000", "2026-12-09", null, "https://recrutement.natixis.com/en/job/originator-infra-energy-finance-vp-2"], [17, "Corporate Banking", "LatAm Planning & Portfolio Management Administrator, Associate, GCIB", "New York, NY", "$100,000 to $130,000", "2026-12-09", "Found", "https://mufgub.wd3.myworkdayjobs.com/en-US/MUFG-Careers/job/New-York-NY/LatAm-Planning---Portfolio-Management-Administrator---Associate---Global-Corporate---Investment-Bank_10079771-WD"], [15, "Risk Solutions", "DRS Associate, Derivatives Risk Solutions Americas", "New York, NY", "$120,000 to $200,000", "2026-12-08", "Submitted", "https://mizuho.wd1.myworkdayjobs.com/mizuhoamericas/job/New-York-NY-1271-AOA6th-Ave/DRS-Associate_R7566"], [25, "Markets Sales", "Executive Director, Solution Sales, Americas", "New York, NY", "$224,000 to $416,000", "2026-12-05", "Submitted", "https://jobs.standardchartered.com/job/Executive-Director%2C-Solution-Sales%2C-Americas/58420-en_GB/"], [10, "FX Sales", "VP, Foreign Exchange Sales, Private Equity & Venture Capital Coverage", "New York", "$194,100 - $258,800", "2026-12-04", "Closed", "https://jobs.firstcitizens.com/jobs/35736?lang=en-us"], [16, "Structuring", "Associate/Vice President, Interest Rate Structuring", "New York", "$150,000 - $200,000", "2026-12-04", "Submitted", "https://ms.wd5.myworkdayjobs.com/en-US/External/job/New-York-New-York-United-States-of-America/JR044967-Fixed-Income-Division---Associate-Vice-President--Interest-Rate-Structuring--New-York-_JR046419-1"], [24, "Risk Solutions", "Vice President, Corporate Risk Solutions Strategy", "New York", "$173,202 - $231,000", "2026-12-04", "Submitted", "https://careers.smbcgroup.com/smbc/job/New-York-Vice-President%2C-Corporate-Risk-Solutions-Strategy-NY-10172/1447314200/"], [11, "Structuring", "LatAm Structuring Vice President", "New York", "$150,000 - $300,000", "2026-12-04", "Submitted", "https://higher.gs.com/roles/176811"], [26, "EM Trading", "Senior Emerging Markets Trader", "Malvern, PA", "", "2026-12-09", null, "https://www.vanguardjobs.com/job/24281522"]], "applications": [["MUFG", "Corporate Banking", "LatAm Planning & Portfolio Management Administrator, Associate, GCIB", "New York, NY", "2026-12-09", "", "", "Found", "2026-12-09", "$100,000 to $130,000", "https://mufgub.wd3.myworkdayjobs.com/en-US/MUFG-Careers/job/New-York-NY/LatAm-Planning---Portfolio-Management-Administrator---Associate---Global-Corporate---Investment-Bank_10079771-WD", "", "", ""], ["Corpay", "FX Sales", "Senior Sales Executive, Private Markets (Cross Border)", "New York, NY", "2026-12-09", "2026-09-24", "", "Submitted", "2026-12-09", "$118,300 to $150,000 + OTE", "https://jobs.dayforcehcm.com/en-US/corpay/CANDIDATEPORTAL/jobs/56921", "Rafael Reno - Corpay - Private Markets Sales Executive - Resume.pdf", "https://drive.google.com/file/d/16IQddNu_g-b7OZBSuIukyTNMWDGjOdoZ/view", "Submitted by Rafa himself Dec 9, 2026; Dayforce/FLEETCOR confirmation email received 9:18 AM ET Dec 9 (application under review). Awaiting a response."], ["CastleOak Securities", "Liquidity Solutions", "VP, Institutional Liquidity Solutions Sales", "New York, NY", "2026-12-09", "", "", "Submitted", "2026-12-09", "$125,000 to $175,000", "https://job-boards.greenhouse.io/castleoaksecurities/jobs/6214353004", "Rafael Reno - CastleOak Securities - Liquidity Solutions Sales VP - Resume.pdf", "https://drive.google.com/file/d/12RmThXhQUena87Oi--YdKmyiyKcgW-LI/view", "Submitted by Rafa himself Dec 9, 2026; CastleOak confirmation email received 12:24 PM ET Dec 9 (reviewed at the beginning of the recruitment process, may take a few weeks). Awaiting a response."], ["Michael Page", "FI Sales", "Latam Sales and Business Development Manager", "New York, NY", "2026-12-08", "2026-12-04", "", "Submitted", "2026-12-08", "$150,000 to $175,000", "https://www.michaelpage.com/job-detail/latam-sales-and-business-development-manager/ref/jn-122026-7159915", "Rafael Reno - Michael Page - Latam Sales and Business Development Manager - Resume.pdf", "https://drive.google.com/file/d/1_gqs7pSHbYKJJkKkxuF9eN9_11ymJ4sr/view?usp=drivesdk", "Submitted Dec 8, 2026; Michael Page confirmation email received 8:41 PM ET, reviewer Darin Chen. Awaiting a response."], ["Mizuho", "Risk Solutions", "DRS Associate, Derivatives Risk Solutions Americas", "New York, NY", "2026-12-08", "2026-11-18", "", "Submitted", "2026-12-08", "$120,000 to $200,000", "https://mizuho.wd1.myworkdayjobs.com/mizuhoamericas/job/New-York-NY-1271-AOA6th-Ave/DRS-Associate_R7566", "Rafael Reno - Mizuho - DRS Associate - Resume.pdf", "https://drive.google.com/file/d/1UtYv-8m_Hdqk7aFnYmIFo83h7V3k54K3/view", "Submitted Dec 8, 2026; Mizuho Workday confirmation email received at 8:57 PM ET. Awaiting a response."], ["Deutsche Bank", "FX Trading", "Global Emerging Markets Local Markets Foreign Exchange Trader, Director", "New York, NY", "2026-12-08", "2026-12-01", "", "Resume Tailored", "2026-12-08", "$200,000 to $485,000", "https://careers.db.com/professionals/search-roles/#/professional/job/76940", "Rafael Reno - Deutsche Bank - GEM Local Markets FX Trader Director - Resume.pdf", "https://drive.google.com/file/d/1b-EU3vUbzuHDYEZgDb-FQOc51ECz5djI/view", "Review tailored resume, then create Deutsche Bank Workday account (no reset email arrived) and fill, stop at review"], ["Citi", "FX Products", "FDC Account Manager, Director", "New York, NY", "2026-12-07", "2026-11-11", "", "Submitted", "2026-12-08", "$170,000 to $300,000", "https://jobs.citi.com/job/new-york/fdc-account-manager-director/287/102161045920", "Rafael Reno - Citi - FDC Account Manager Director - Resume.pdf", "https://drive.google.com/file/d/1Ddkyw1RoBCPx0sG1ZwBNX-dp7a8mlw8D/view", "Submitted Dec 8, 2026; Citi HR confirmation email received 10:03 PM ET. Awaiting a response."], ["Citi", "Corporate Banking", "Banker, Vice President - Multinationals", "New York, NY", "2026-12-07", "2026-11-11", "", "Submitted", "2026-12-08", "$170,000 to $300,000", "https://jobs.citi.com/job/new-york/banker-vice-president-multinationals/287/103267196912", "Rafael Reno - Citi - Banker VP Multinationals - Resume.pdf", "https://drive.google.com/file/d/1Npc3HXJL13Q_gfuYFmM89p1sa8WeEPQC/view", "Submitted Dec 8, 2026; Citi HR confirmation email received 9:55 PM ET. Awaiting a response."], ["Citi", "FX Sales", "Commercial Bank FX Salesperson", "New York, NY", "2026-12-07", "2026-11-11", "2026-11-06", "Submitted", "2026-12-08", "$170,000 to $300,000", "https://jobs.citi.com/job/new-york/commercial-bank-fx-salesperson/287/102646165872", "Rafael Reno - Citi - Commercial Bank FX Salesperson - Resume.pdf", "https://drive.google.com/file/d/1s_Egw0xwCLK0CVdJO02Qo5jO8d9g41Nf/view", "Submitted Dec 8, 2026; Citi HR confirmation email received 9:56 PM ET. Awaiting a response."], ["Citi", "Wealth Management", "Portfolio Construction & Analytics Brazil Lead, VP", "New York, NY", "2026-12-07", "2026-11-11", "2026-12-09", "Submitted", "2026-12-08", "$170,000 to $300,000", "https://jobs.citi.com/job/new-york/portfolio-construction-and-analytics-brazil-lead-vp-new-york/287/104090428400", "Rafael Reno - Citi - Brazil Lead Portfolio Construction VP - Resume.pdf", "https://drive.google.com/file/d/1LykVAsMGc6EpV4LSxgWdC7FyNFL-m_tl/view", "Submitted Dec 8, 2026; Citi HR confirmation email received 9:56 PM ET. Awaiting a response. Note: posting required Series 7 and 66, not held."], ["Citi", "Structuring", "Fixed Income Structurer (Director; VP welcome)", "New York, NY", "2026-12-07", "2026-11-11", "", "Closed", "2026-12-08", "$170,000 to $300,000", "https://jobs.citi.com/job/new-york/fixed-income-structurer/287/102161042784", "Rafael Reno - Citi - Fixed Income Structurer Director - Resume.pdf", "https://drive.google.com/file/d/1yS3KSodP4LLepqdoANpYVjpfE6hCFbEU/view", "Closed Dec 8, 2026: same requisition (26978413) Rafa applied to on Oct 20, 2026 and was rejected for on Oct 27, 2026; Workday blocks a new application."], ["Citi", "Trade Finance", "Services Global Solution Sales Senior Manager, Industrials - Director", "New York, NY", "2026-12-07", "2026-12-01", "2026-12-08", "Submitted", "2026-12-08", "$200,000 to $300,000", "https://jobs.citi.com/job/new-york/services-global-solution-sales-senior-manager-industrials-director/287/102161048720", "Rafael Reno - Citi - Services Global Solution Sales Director - Resume.pdf", "https://drive.google.com/file/d/1dCfDpQUBV8U3bNSwNieV5-z_05o4uneo/view", "Submitted Dec 8, 2026; Citi HR confirmation email received 9:56 PM ET. Awaiting a response."], ["Citi", "Trade Finance", "Director, Payables Finance Fee Income & Infrastructure Monetization", "New York, NY", "2026-12-07", "2026-12-01", "2026-12-08", "Submitted", "2026-12-08", "$170,000 to $300,000", "https://jobs.citi.com/job/new-york/payables-finance-fee-income-and-infrastructure-monetization-director/287/100386523136", "Rafael Reno - Citi - Payables Finance Director - Resume.pdf", "https://drive.google.com/file/d/1m8NJ-EIWKU2iDUXc9wLirnMQipH637uL/view", "Submitted by Rafa on Dec 8, 2026; confirmation received. Awaiting a response."], ["Citi", "FX Products", "Director, Product Management - FX Payments", "New York, NY", "2026-12-07", "2026-11-30", "2026-12-07", "Submitted", "2026-12-07", "$170,000 to $300,000", "https://jobs.citi.com/job/new-york/director-product-management-fx-payments/287/104000656560", "Rafael Reno - Citi - FX Payments Director - Resume.pdf", "https://drive.google.com/file/d/1OV0FIhERIXZupESXiTLu3X823m7nuEWG/view", "Submitted Dec 7, 2026; confirmation received. Awaiting a response."], ["Anthropic", "Corporate Treasury", "Treasury, FX Risk Management", "New York City, NY", "2026-12-07", "2026-12-01", "", "Resume Tailored", "2026-12-07", "$300,000 to $385,000", "https://job-boards.greenhouse.io/anthropic/jobs/5497077008", "Rafael Reno - Anthropic - Treasury FX Risk Management - Resume.pdf", "https://drive.google.com/file/d/1gVzQJP4Z7VjJ86GE0IFmpVH8kyvG79Iq/view?usp=drivesdk", "Review tailored resume and Why Anthropic essay, then fill on Greenhouse (no account needed), stop at review"], ["Curtiss-Wright", "Corporate Treasury", "Treasury Analyst, Sr", "Parsippany, NJ", "2026-12-07", "2026-11-30", "", "Submitted", "2026-12-07", "$75,000 to $95,000", "https://curtisswright.wd1.myworkdayjobs.com/en-US/CW_External_Career_Site/details/Treasury-Analyst--Sr_JR14158", "Rafael Reno - Curtiss-Wright - Treasury Analyst Sr - Resume.pdf", "https://drive.google.com/file/d/1CePZJFYcMb4wlu5ri21p_kDgGBmeKqNh/view", "Awaiting a response"], ["Standard Chartered", "Markets Sales", "Executive Director, Solution Sales, Americas", "New York, NY", "2026-12-05", "2026-11-30", "2026-12-15", "Submitted", "2026-12-08", "$224,000 to $416,000", "https://jobs.standardchartered.com/job/Executive-Director%2C-Solution-Sales%2C-Americas/58420-en_GB/", "Rafael Reno - Standard Chartered - Solution Sales Executive Director - Resume.pdf", "https://drive.google.com/file/d/1YUNbk3m2bp9zc6qhwFBgyAiwXFwY_fgz/view", "Submitted Dec 8, 2026; portal shows reviewing all applications. Awaiting a response."], ["Scotiabank", "", "Associate Director, Loan Capital Markets LatAm", "New York, NY", "2026-12-04", "", "", "Found", "2026-12-04", "$215,000", "https://jobs.scotiabank.com/job/New-York-City-Associate-Director-NY-10281/608641117/", "", "", ""], ["First Citizens Bank", "FX Sales", "VP, Foreign Exchange Sales, Private Equity & Venture Capital Coverage", "New York", "2026-12-04", "2026-10-02", "", "Closed", "2026-11-13", "$194,100 - $258,800", "https://jobs.firstcitizens.com/jobs/35736?lang=en-us", "Rafael Reno - First Citizens Bank - FX Sales VP - Resume.pdf", "https://drive.google.com/file/d/1BZ8cf4unixBEcc0F1txQgU28nrP1J6M1/view", "Closed. Rafa applied himself Nov 13, 2026; portal shows Not selected."], ["Morgan Stanley", "Structuring", "Associate/Vice President, Interest Rate Structuring", "New York", "2026-12-04", "2026-11-12", "", "Submitted", "2026-12-04", "$150,000 - $200,000", "https://ms.wd5.myworkdayjobs.com/en-US/External/job/New-York-New-York-United-States-of-America/JR044967-Fixed-Income-Division---Associate-Vice-President--Interest-Rate-Structuring--New-York-_JR046419-1", "Rafael Reno - Morgan Stanley - Interest Rate Structuring VP - Resume.pdf", "https://drive.google.com/file/d/10PUwf98ho5fQXMDFeJYxp0ZG27ttEfrQ/view", "Await response"], ["SMBC", "Risk Solutions", "Vice President, Corporate Risk Solutions Strategy", "New York", "2026-12-04", "", "", "Submitted", "2026-12-04", "$173,202 - $231,000", "https://careers.smbcgroup.com/smbc/job/New-York-Vice-President%2C-Corporate-Risk-Solutions-Strategy-NY-10172/1447314200/", "Rafael Reno - SMBC - Corporate Risk Solutions Strategy VP - Resume.pdf", "https://drive.google.com/file/d/1fws3l4bydEeFgt-8FNZWIVRnWUj12N2E/view", "Await response"], ["Goldman Sachs", "Structuring", "LatAm Structuring Vice President", "New York", "2026-12-04", "", "", "Submitted", "2026-07-31", "$150,000 - $300,000", "https://higher.gs.com/roles/176811", "Rafael Reno - Goldman Sachs - LatAm Structuring VP - Resume.pdf", "https://drive.google.com/file/d/1a8q5n4iPrxLGIOI8blJqGVSJEpTYXgsr/view", "Already applied July 31, 2026 (portal blocks duplicate). No response since. Next: direct outreach to the LatAm Structuring team or recruiter."]]};
+const MONTHS=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+function dslash(iso){ if(!iso) return ""; const[a,b,c]=iso.split("-"); return c+"/"+b+"/"+a; }
+function dmon(iso){ if(!iso) return ""; const[a,b,c]=iso.split("-"); return c+" "+MONTHS[parseInt(b,10)-1]; }
+function dlong(iso){ if(!iso) return ""; const[a,b,c]=iso.split("-"); return c+"-"+MONTHS[parseInt(b,10)-1]+"-"+a; }
+function pill(s){ if(!s) return '<span class="muted">Noted</span>'; return '<span class="pill '+s.replace(/ /g,"")+'">'+s+'</span>'; }
+function esc(t){ return (t||"").replace(/&/g,"&amp;").replace(/</g,"&lt;"); }
+
+/* ---------- Applications view ---------- */
+let selApp = 0;
+function fillFilter(id, values){ const el=document.getElementById(id); const cur=el.value; el.innerHTML="<option>All</option>"+values.map(v=>'<option'+(v===cur?" selected":"")+'>'+esc(v)+'</option>').join(""); }
+function renderApps(){
+  const q=(document.getElementById("appsearch").value||"").toLowerCase();
+  const areaSel=document.getElementById("apparea").value;
+  const fc=document.getElementById("f-company").value, fa=document.getElementById("f-area").value,
+        fd=document.getElementById("f-date").value, fs=document.getElementById("f-status").value;
+  const rows=DATA.applications.map((a,i)=>({a,i})).filter(({a})=>{
+    if(q && !(a[0]+" "+a[1]+" "+a[2]).toLowerCase().includes(q)) return false;
+    if(areaSel && a[1]!==areaSel) return false;
+    if(fc!=="All" && a[0]!==fc) return false;
+    if(fa!=="All" && a[1]!==fa) return false;
+    if(fd!=="All" && dslash(a[4])!==fd) return false;
+    if(fs!=="All" && a[7]!==fs) return false;
+    return true;
+  });
+  document.getElementById("apps-body").innerHTML = rows.map(({a,i})=>
+    '<tr class="row'+(i===selApp?" sel":"")+'" onclick="selApp='+i+';renderApps()">'+
+    "<td><b>"+esc(a[0])+"</b></td><td>"+esc(a[1])+"</td><td>"+esc(a[2])+"</td><td>"+dslash(a[4])+"</td><td>"+pill(a[7])+"</td></tr>").join("");
+  renderAppDetail();
+}
+function renderAppDetail(){
+  const a=DATA.applications[selApp]; if(!a){document.getElementById("app-detail").innerHTML="";return;}
+  const host=a[10]? a[10].replace(/^https?:\/\//,"").split("/")[0] : "";
+  document.getElementById("app-detail").innerHTML =
+   "<h2>"+esc(a[0])+" &mdash; "+esc(a[2])+"</h2>"+
+   '<div class="srow">'+pill(a[7])+'<span class="sdate">'+dmon(a[8])+"</span></div>"+
+   '<div class="small">'+(a[11]? 'Resume: <a href="'+a[12]+'" target="_blank">'+esc(a[11])+"</a>" : '<span class="muted">Resume: No resume file yet</span>')+"</div>"+
+   '<div class="small" style="margin-top:4px">'+(a[10]? 'Posting: <a href="'+a[10]+'" target="_blank">'+host+"</a>" : "")+"</div>"+
+   '<div class="dates"><div class="kv"><div class="k">Date found</div><div class="box">'+dlong(a[4])+'</div></div>'+
+   '<div class="kv"><div class="k">Published</div><div class="box">'+dlong(a[5])+'</div></div>'+
+   '<div class="kv"><div class="k">Deadline</div><div class="box">'+dlong(a[6])+"</div></div></div>"+
+   '<div class="grid2"><div class="kv"><div class="k">Location</div><div class="box">'+esc(a[3])+'</div></div>'+
+   '<div class="kv"><div class="k">Area</div><div class="box">'+esc(a[1])+"</div></div></div>"+
+   '<div class="kv"><div class="k">Salary (as posted, if stated)</div><div class="box">'+esc(a[9])+"</div></div>"+
+   '<div class="kv"><div class="k">Next step</div><textarea class="box" rows="3">'+esc(a[13])+"</textarea></div>"+
+   '<span class="editlink">&#9656; Edit company, role and links</span>'+
+   '<div class="actions"><button class="btn">Save changes</button><button class="btn danger">Remove</button></div>';
+}
+
+/* ---------- Daily Check view ---------- */
+let selCompany = 10, selPos = 0;
+function renderCompanies(){
+  document.getElementById("companies").innerHTML = DATA.companies.map(c=>
+   '<div class="comp'+(c.id===selCompany?" sel":"")+'" onclick="selCompany='+c.id+';selPos=0;renderCompanies();renderCompany()">'+
+   "<span>"+esc(c.name)+'</span><span class="cnt">'+c.count+"</span></div>").join("");
+}
+function renderCompany(){
+  const c=DATA.companies.find(x=>x.id===selCompany);
+  const pos=DATA.positions.filter(p=>p[0]===selCompany);
+  const noted=pos.filter(p=>!p[6]).length, applied=pos.length-noted;
+  const p=pos[selPos];
+  document.getElementById("dcpanel").innerHTML =
+   "<h2>"+esc(c.name)+'<a class="portal" href="'+c.url+'" target="_blank">Portal link &#8599;</a></h2>'+
+   '<div class="loginrow">Login '+(c.login==="Saved"? '<span class="savedpill">Saved</span>' : '<span class="notpill">Not set up</span>')+"</div>"+
+   '<div class="small muted">'+pos.length+" noted positions &middot; Last checked "+(c.last_checked||"09 Dec 2026")+"</div>"+
+   '<div class="secthead">&#9656; Notes</div><div class="notesbox small">'+esc(c.notes||"")+"</div>"+
+   '<div class="secthead">&#9662; Positions <span class="cnt">'+pos.length+'</span><span class="muted small" style="font-weight:400">All positions: '+noted+" noted, "+applied+' applied</span><span class="right"><a href="#" onclick="return false">Hide</a></span></div>'+
+   '<div class="poswrap"><div class="postable"><table><thead><tr><th style="width:22%">Area</th><th>Position</th><th style="width:14%">Date</th><th style="width:17%">Status</th></tr></thead><tbody>'+
+   pos.map((x,i)=>'<tr class="row'+(i===selPos?" sel":"")+'" onclick="selPos='+i+';renderCompany()"><td>'+esc(x[1])+"</td><td><b>"+esc(x[2])+"</b></td><td>"+dslash(x[5])+"</td><td>"+pill(x[6])+"</td></tr>").join("")+
+   "</tbody></table></div>"+
+   (p? '<div class="posdetail"><h3>'+esc(p[2])+'</h3>'+
+     '<div class="grid2"><div class="kv"><div class="k">Area</div><div class="box">'+esc(p[1])+'</div></div>'+
+     '<div class="kv"><div class="k">Location</div><div class="box">'+esc(p[3])+"</div></div></div>"+
+     '<div class="grid2"><div class="kv"><div class="k">Salary</div><div class="box">'+esc(p[4])+'</div></div>'+
+     '<div class="kv"><div class="k">Date found</div><div class="box">'+dmon(p[5])+" "+p[5].split("-")[0]+"</div></div></div>"+
+     '<div class="posactions"><a href="'+p[7]+'" target="_blank">Open posting &#8599;</a>'+(p[6]? '<button class="btn">Open in Applications</button>' : '<button class="btn">Add application</button>')+'<a href="#" onclick="return false">Archive</a></div></div>' : "")+
+   "</div>"+
+   '<div class="addpos"><div class="secthead" style="margin-top:0">Add a position</div>'+
+   '<div class="grid2"><div class="kv"><div class="k">Role title</div><input type="text"></div><div class="kv"><div class="k">Area</div><input type="text" placeholder="e.g. Structuring"></div></div>'+
+   '<div class="grid2"><div class="kv"><div class="k">Location</div><input type="text"></div><div class="kv"><div class="k">Salary (as posted, if stated)</div><input type="text" placeholder="e.g. $180,000 - $220,000"></div></div>'+
+   '<div class="kv"><div class="k">Date found</div><input type="text" value="09-Dec-2026" style="max-width:300px"></div>'+
+   '<div class="kv"><div class="k">Job posting link</div><input type="text" placeholder="https://..."></div>'+
+   '<button class="btn">Add position</button></div>';
+}
+function showView(v){
+  document.getElementById("view-apps").classList.toggle("hidden", v!=="apps");
+  document.getElementById("view-dc").classList.toggle("hidden", v!=="dc");
+  document.getElementById("tab-apps").classList.toggle("active", v==="apps");
+  document.getElementById("tab-dc").classList.toggle("active", v==="dc");
+}
+/* init */
+(function(){
+  const areas=[...new Set(DATA.applications.map(a=>a[1]).filter(Boolean))].sort();
+  document.getElementById("apparea").innerHTML='<option value="">All areas</option>'+areas.map(a=>"<option>"+esc(a)+"</option>").join("");
+  fillFilter("f-company",[...new Set(DATA.applications.map(a=>a[0]))].sort());
+  fillFilter("f-area",areas);
+  fillFilter("f-date",[...new Set(DATA.applications.map(a=>dslash(a[4])))].sort().reverse());
+  fillFilter("f-status",[...new Set(DATA.applications.map(a=>a[7]))].sort());
+  renderApps(); renderCompanies(); renderCompany();
+  if(new URLSearchParams(location.search).get("view")==="dc") showView("dc");
+})();
+</script>
+</body></html>
