@@ -1,57 +1,30 @@
 {
  "applications": [
   [
-   "MUFG",
+   "Atlas North",
    "Corporate Banking",
    "LatAm Planning & Portfolio Management Administrator, Associate, GCIB",
    "New York, NY",
-   "2026-12-09",
+   "2027-02-20",
    "",
    "",
    "Found",
-   "2026-12-09",
-   "$100,000 to $130,000",
-   "https://mufgub.wd3.myworkdayjobs.com/en-US/MUFG-Careers/job/New-York-NY/LatAm-Planning---Portfolio-Management-Administrator---Associate---Global-Corporate---Investment-Bank_10079771-WD",
-   "",
-   "",
-   ""
-  ],
-  [
-   "Scotiabank",
-   "",
-   "Associate Director, Loan Capital Markets LatAm",
-   "New York, NY",
-   "2026-12-04",
-   "",
-   "",
-   "Found",
-   "2026-12-04",
-   "$215,000",
-   "https://jobs.scotiabank.com/job/New-York-City-Associate-Director-NY-10281/608641117/",
+   "2027-02-20",
+   "$100 to $100",
+   "https://example.com/item/1097",
    "",
    "",
    ""
   ]
  ],
  "note": "Rows that live only in the tracker so far, not in the Sheet yet. Add them to the Sheet (Applications / Daily Check tabs) and delete them here. build.py prints every override it uses.",
- "positions": [
-  {
-   "area": "EM Trading",
-   "company": "Vanguard",
-   "date_found": "2026-12-09",
-   "location": "Malvern, PA",
-   "salary": "",
-   "status": null,
-   "title": "Senior Emerging Markets Trader",
-   "url": "https://www.vanguardjobs.com/job/24281522"
-  }
- ],
+ "positions": [],
  "areas": {
-  "https://careers.db.com/professionals/search-roles/#/professional/job/73149": "Wealth Management",
-  "https://careers.db.com/professionals/search-roles/#/professional/job/63378": "EM Trading",
-  "https://careers.db.com/professionals/search-roles/#/professional/job/63379": "EM Trading",
-  "https://mizuho.wd1.myworkdayjobs.com/en-US/mizuhoamericas/details/Business-Development-VP---Transaction-Banking_R7250": "Corporate Banking",
-  "https://careers.smbcgroup.com/smbc/job/New-York-Vice-President%2C-Project-Finance-NY-10172/1453768200/": "Project Finance",
-  "https://jobs.scotiabank.com/job/New-York-City-Director%2C-Counterparty-Credit-Risk%2C-Latin-America-%28LATAM%29-Lead%2C-Global-Risk-Management-NY-10281/607227317/": "Credit Risk"
+  "https://example.com/item/1092": "Wealth Management",
+  "https://example.com/item/1090": "EM Trading",
+  "https://example.com/item/1091": "EM Trading",
+  "https://example.com/item/1089": "Corporate Banking",
+  "https://example.com/item/1093": "Project Finance",
+  "https://example.com/item/1094": "Credit Risk"
  }
 }

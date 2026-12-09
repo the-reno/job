@@ -2,9 +2,7 @@
  "majorDimension": "ROWS",
  "range": "Companies!A1:O1000",
  "retrieved_at": {
-  "user_local": "2026-12-09T13:10:37.776162-05:00",
-  "user_timezone": "America/New_York",
-  "utc": "2026-12-09T18:10:37.776162Z"
+  "note": "anonymized copy, few examples, salaries set to 100"
  },
  "values": [
   [
@@ -16,212 +14,36 @@
    "Last Checked"
   ],
   [
-   "Anthropic",
-   "https://www.anthropic.com/careers",
-   "Not set up",
-   "",
-   "1",
-   "07/12/2026"
-  ],
-  [
-   "Citibank (Citi)",
-   "https://jobs.citi.com",
+   "Northbridge Bank",
+   "https://example.com/item/1041",
    "Saved",
    "",
    "8",
-   "07/12/2026"
+   "18/02/2027"
   ],
   [
-   "Curtiss-Wright",
-   "https://curtisswright.wd1.myworkdayjobs.com/en-US/CW_External_Career_Site",
-   "Not set up",
-   "",
-   "1",
-   "07/12/2026"
-  ],
-  [
-   "Deutsche Bank",
-   "https://careers.db.com/professionals/search-roles/",
+   "Cobalt Ridge Bank",
+   "https://example.com/item/1043",
    "Not set up",
    "",
    "5",
-   "08/12/2026"
+   "19/02/2027"
   ],
   [
-   "First Citizens Bank",
-   "https://jobs.firstcitizens.com/jobs",
-   "Saved",
-   "",
-   "1",
-   "04/12/2026"
-  ],
-  [
-   "Goldman Sachs",
-   "https://higher.gs.com/roles",
+   "Sterling & Vance",
+   "https://example.com/item/1045",
    "Not set up",
    "",
    "2",
-   "08/12/2026"
+   "19/02/2027"
   ],
   [
-   "Meta",
-   "https://www.metacareers.com",
-   "Not set up",
-   "",
-   "2",
-   "08/12/2026"
-  ],
-  [
-   "Mizuho",
-   "https://mizuho.wd1.myworkdayjobs.com/mizuhoamericas",
-   "Not set up",
-   "",
-   "1",
-   "08/12/2026"
-  ],
-  [
-   "Morgan Stanley",
-   "https://ms.wd5.myworkdayjobs.com/External",
-   "Saved",
-   "",
-   "1",
-   "04/12/2026"
-  ],
-  [
-   "MUFG",
-   "https://www.mufgamericas.com/careers",
+   "Atlas North",
+   "https://example.com/item/1049",
    "Not set up",
    "",
    "10",
-   "07/12/2026"
-  ],
-  [
-   "OceanFirst Bank",
-   "https://www.oceanfirst.com",
-   "Not set up",
-   "",
-   "1",
-   "08/12/2026"
-  ],
-  [
-   "OpenAI",
-   "https://openai.com/careers",
-   "Not set up",
-   "",
-   "2",
-   "08/12/2026"
-  ],
-  [
-   "Scotiabank",
-   "https://jobs.scotiabank.com",
-   "Not set up",
-   "",
-   "1",
-   "04/12/2026"
-  ],
-  [
-   "SMBC",
-   "https://careers.smbcgroup.com",
-   "Saved",
-   "",
-   "2",
-   "08/12/2026"
-  ],
-  [
-   "Standard Chartered",
-   "https://jobs.standardchartered.com",
-   "Saved",
-   "",
-   "1",
-   "05/12/2026"
-  ],
-  [
-   "CastleOak Securities",
-   "https://job-boards.greenhouse.io/castleoaksecurities",
-   "Not set up",
-   "Boutique investment bank / broker-dealer. Careers board is Greenhouse (no account needed). Added Dec 9, 2026 from a LinkedIn posting Rafa shared.",
-   "1",
-   "09/12/2026"
-  ],
-  [
-   "Corpay",
-   "https://jobs.dayforcehcm.com/en-US/corpay/CANDIDATEPORTAL",
-   "Not set up",
-   "Cross-border payments and FX risk management company. Careers portal is Dayforce; applications offer Apply without an Account. Added Dec 9, 2026 from a LinkedIn link Rafa shared.",
-   "1",
-   "09/12/2026"
-  ],
-  [
-   "Natixis",
-   "https://recrutement.natixis.com/en/our-job-offers?external=false",
-   "Not set up",
-   "Natixis CIB careers portal (BPCE recruitment site). Added Dec 9, 2026.",
-   "2",
-   "09/12/2026"
-  ],
-  [
-   "HSBC",
-   "https://portal.careers.hsbc.com/careers?location=united%20states",
-   "Not set up",
-   "Careers portal on Eightfold; US-filtered listing (43 US jobs at Dec 9, 2026 check). Main hsbc.com/careers blocked in the cloud browser. Added Dec 9, 2026.",
-   "0",
-   "09/12/2026"
-  ],
-  [
-   "Santander",
-   "https://santander.wd3.myworkdayjobs.com/en/SantanderCareers",
-   "Not set up",
-   "Global careers portal on Workday, includes US roles. Added Dec 9, 2026.",
-   "0",
-   "09/12/2026"
-  ],
-  [
-   "Bank of America",
-   "https://careers.bankofamerica.com/en-us/job-search",
-   "Not set up",
-   "Careers job search page. Added Dec 9, 2026.",
-   "0",
-   "09/12/2026"
-  ],
-  [
-   "JPMorgan",
-   "https://jpmc.fa.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/jobs",
-   "Not set up",
-   "Candidate portal on Oracle HCM; main careers page blocked in the cloud browser, Oracle portal is the working listing page. Added Dec 9, 2026.",
-   "0",
-   "09/12/2026"
-  ],
-  [
-   "PNC",
-   "https://careers.pnc.com/global/en/search-results",
-   "Not set up",
-   "Careers portal; applications run through Workday candidate profile. Added Dec 9, 2026.",
-   "0",
-   "09/12/2026"
-  ],
-  [
-   "Balyasny Asset Management (BAM)",
-   "https://bambusdev.my.site.com/s/",
-   "Not set up",
-   "Careers listing on Salesforce Experience Cloud, 134 open roles at Dec 9, 2026 check. Added Dec 9, 2026.",
-   "0",
-   "09/12/2026"
-  ],
-  [
-   "Customers Bank",
-   "https://customersbank.wd1.myworkdayjobs.com/en-US/customersbankcareers",
-   "Not set up",
-   "Careers listing on Workday. Added Dec 9, 2026.",
-   "0",
-   "09/12/2026"
-  ],
-  [
-   "Vanguard",
-   "https://www.vanguardjobs.com/job-search-results/",
-   "Not set up",
-   "Careers listing page, 328 live jobs at Dec 9, 2026 check. Added Dec 9, 2026.",
-   "1",
-   "09/12/2026"
+   "18/02/2027"
   ]
  ]
 }
