@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Job Applications System Manual - Data Structure and Operational Logic</title>
+<style>
+@page { size: Letter; margin: 0.85in 0.8in; @bottom-center { content: "Job Applications System Manual · Page " counter(page) " of " counter(pages); font-size: 8.5pt; color: #8a8f98; } }
+body { font-family: "Liberation Serif", Georgia, serif; font-size: 10.8pt; line-height: 1.5; color: #1c1e22; }
+h1 { font-size: 21pt; margin: 0 0 4pt; line-height: 1.25; }
+h2 { font-family: "Liberation Sans", Helvetica, Arial, sans-serif; font-size: 13pt; letter-spacing: .04em; text-transform: uppercase; border-bottom: 1.2pt solid #444; padding-bottom: 3pt; margin: 20pt 0 8pt; }
+h3 { font-family: "Liberation Sans", Helvetica, Arial, sans-serif; font-size: 11.5pt; margin: 14pt 0 5pt; }
+p { margin: 0 0 7pt; text-align: justify; }
+ul, ol { margin: 0 0 8pt; padding-left: 18pt; }
+li { margin-bottom: 3.5pt; text-align: justify; }
+table { width: 100%; border-collapse: collapse; margin: 6pt 0 12pt; font-size: 9.8pt; }
+th { font-family: "Liberation Sans", Helvetica, Arial, sans-serif; text-align: left; border-bottom: 1.2pt solid #444; padding: 4pt 6pt 4pt 0; }
+td { border-bottom: .5pt solid #c9ccd1; padding: 4pt 6pt 4pt 0; vertical-align: top; }
+.sub { color: #55595f; font-size: 10.5pt; margin-bottom: 16pt; }
+.note { background: #f2f3f5; border-left: 2.5pt solid #7a828d; padding: 7pt 10pt; margin: 8pt 0 12pt; }
+.note p { margin: 0; }
+</style></head>
+<body>
+
+<h1>Job Applications System Manual</h1>
+<p class="sub">Data structure, operational logic and targets. Version of December 9, 2026. Owner: Rafael Reno. Operator: Koda (Muse).</p>
+
+<h2>1. Purpose and target</h2>
+<p>The system runs Rafael Reno's search for senior markets roles in the United States, centered on Latin America rates and FX sales and structuring, and open to adjacent functions (trade finance, treasury, risk solutions, project finance) and to roles below his last level when the fit is real. It exists so that no fitting role is missed, no application is improvised, and every step from discovery to submission follows the same checked process.</p>
+<p>The operating target is a complete pipeline, not a pile of applications: every fitting position at a watched company is found and recorded, every pursued position gets a resume tailored to the approved standard, every application is filled completely and stopped before submission for Rafael's own review and submit, and every outcome is recorded in one database that the tracker and the spreadsheet both reflect.</p>
+<p>Success is measured in submitted quality applications and in conversations with hiring managers, which Rafael prefers to approach directly rather than through recruiters. Volume alone is not the target; a smaller number of well fitted, well documented applications outranks a larger number of loose ones.</p>
+
+<h2>2. System components</h2>
+<table>
+<tr><th style="width:26%">Component</th><th>Role</th></tr>
+<tr><td>Job Applications Tracker (Space)</td><td>The working interface. Two views: Applications (the pipeline) and Daily Check (the company watchlist). Used day to day to review positions, open postings and resumes, and record status changes.</td></tr>
+<tr><td>Google Sheet "Job Applications Database"</td><td>The database and single source of truth, stored in the Job Application Automation folder in Google Drive. Four tabs: Applications, Daily Check, Companies, People. Every change is written here and mirrored in the tracker, and the two are audited against each other.</td></tr>
+<tr><td>Google Drive folder "Job Application Automation"</td><td>File store: the master resume, one tailored resume per position, one position sheet per pursued role, this manual, the process manual, and reference files such as the LinkedIn contacts export.</td></tr>
+<tr><td>Site playbooks (local file)</td><td>Per portal operating notes: how each careers site behaves, its autofill errors, its login pattern, and the lessons from each completed application. Read before every fill, updated after every fill.</td></tr>
+<tr><td>Secure Vault</td><td>One saved login per company careers site or tenant. Passwords are set and typed only by Rafael on the secure entry card; the operator never sees them.</td></tr>
+<tr><td>HTML copy of the tracker</td><td>A read only snapshot of the tracker for offline viewing, regenerated on request. It is a copy, not a working surface; edits in it save nothing.</td></tr>
+</table>
+
+<h2>3. Data structure</h2>
+<p>Four entities. Companies hold positions; a position becomes an application when Rafael decides to pursue it; people attach to companies. Names, dates and statuses follow fixed formats so the tracker, the Sheet and any export agree.</p>
+
+<h3>3.1 Companies (watchlist)</h3>
+<table>
+<tr><th style="width:24%">Field</th><th style="width:20%">Format</th><th>Rule</th></tr>
+<tr><td>Company</td><td>Text, unique</td><td>Display name used everywhere, for example "Citibank (Citi)".</td></tr>
+<tr><td>Careers website</td><td>URL</td><td>Must be the page that lists all open positions (the job search or listing page), never the general careers homepage.</td></tr>
+<tr><td>Login status</td><td>Saved, or Not set up</td><td>Saved only when a working login for that company's own tenant is in the Vault.</td></tr>
+<tr><td>Notes</td><td>Text</td><td>Portal platform, access quirks, and dated context.</td></tr>
+<tr><td>Positions (total)</td><td>Number</td><td>Count of all positions for the company, noted plus applied.</td></tr>
+<tr><td>Last checked</td><td>Date, DD/MM/YYYY</td><td>Date of the last sweep of that company's listings.</td></tr>
+</table>
+
+<h3>3.2 Daily Check positions (noted roles)</h3>
+<table>
+<tr><th style="width:24%">Field</th><th style="width:20%">Format</th><th>Rule</th></tr>
+<tr><td>Company</td><td>Company name</td><td>Must match a watchlist company.</td></tr>
+<tr><td>Area</td><td>Text, macro label</td><td>Department level label, not the exact team name: Structuring, FX Sales, FX Products, FX Trading, EM Trading, Trade Finance, Risk Solutions, Markets Sales, FI Sales, Corporate Treasury, Corporate Banking, Wealth Management, Project Finance, Credit Risk, Liquidity Solutions.</td></tr>
+<tr><td>Position</td><td>Text</td><td>The exact title on the company's own posting.</td></tr>
+<tr><td>Location</td><td>Text</td><td>As posted.</td></tr>
+<tr><td>Salary</td><td>Text</td><td>Exactly as posted; blank when the posting states none.</td></tr>
+<tr><td>Date found</td><td>Date, DD/MM/YYYY</td><td>The day the position was saved. Never backdated to the posting date.</td></tr>
+<tr><td>Date published</td><td>Date, optional</td><td>From the posting page when shown.</td></tr>
+<tr><td>Deadline</td><td>Date, optional</td><td>Application deadline or anticipated close when the posting states one. Anticipated close dates are guidance, not hard cutoffs; postings have accepted applications after them.</td></tr>
+<tr><td>Posting URL</td><td>URL</td><td>Always the company's own posting page, even when the role was found on LinkedIn or another board.</td></tr>
+<tr><td>Notes</td><td>Text</td><td>Requisition number, fit notes, honest gaps, and flags such as a possible labor certification style posting.</td></tr>
+</table>
+
+<h3>3.3 Applications (the pipeline)</h3>
+<table>
+<tr><th style="width:24%">Field</th><th style="width:20%">Format</th><th>Rule</th></tr>
+<tr><td>ID</td><td>Number</td><td>Sequential, never reused.</td></tr>
+<tr><td>Company, Area, Position, Location, Salary, Posting URL</td><td>As in 3.2</td><td>Carried over from the position when the application is created from it, then corrected to the posting page's own values when they differ.</td></tr>
+<tr><td>Date found, Published, Deadline</td><td>Dates, DD/MM/YYYY</td><td>Same rules as in 3.2.</td></tr>
+<tr><td>Status</td><td>Fixed list, see section 4</td><td>One value at a time; every change updates the status date.</td></tr>
+<tr><td>Status date</td><td>Date</td><td>The day the current status began. Shown in the tracker in short form (for example 08 Dec), stored in full.</td></tr>
+<tr><td>Resume file, Resume URL</td><td>Text, URL</td><td>File name follows the resume naming standard (section 6); URL points to the file in the Drive folder.</td></tr>
+<tr><td>Next step</td><td>Text, max 300 characters in the tracker</td><td>One concrete next action or the recorded outcome, for example the confirmation time of a submission.</td></tr>
+</table>
+
+<h3>3.4 People</h3>
+<table>
+<tr><th style="width:24%">Field</th><th>Rule</th></tr>
+<tr><td>Company</td><td>The company the person belongs to in this context.</td></tr>
+<tr><td>Name, Title</td><td>As verified; titles taken from the September 29, 2026 LinkedIn export are marked as of that date and verified before outreach.</td></tr>
+<tr><td>LinkedIn URL</td><td>Exact profile URL from the export or the profile page, never a guessed pattern.</td></tr>
+<tr><td>How known</td><td>How Rafael knows the person: in person, LinkedIn connection with date, referral, recruiter contact.</td></tr>
+<tr><td>Last contact / Next step</td><td>What last happened and the agreed next move. No outreach is sent without Rafael's go ahead.</td></tr>
+</table>
+
+<div class="note"><p>Relationships: one company has many positions and many people. One position has at most one application; creating an application from a noted position never duplicates it. In Daily Check, a company's positions are shown merged: applications first, then noted positions, deduplicated, so each role appears once with its real status.</p></div>
+
+<h2>4. Status lifecycle</h2>
+<table>
+<tr><th style="width:24%">Status</th><th style="width:16%">Pill color</th><th>Meaning</th></tr>
+<tr><td>Found</td><td>Slate</td><td>Application created from a noted position; no work started yet.</td></tr>
+<tr><td>Resume Tailored</td><td>Amber</td><td>Tailored resume built to the standard, checked page by page, and saved in Drive.</td></tr>
+<tr><td>Application Prepared</td><td>Orange</td><td>Application form filled completely and stopped before submission, waiting for Rafael.</td></tr>
+<tr><td>Submitted</td><td>Green</td><td>Rafael submitted it himself; the submission time and any confirmation email are recorded in Next step.</td></tr>
+<tr><td>Interview</td><td>Blue</td><td>The employer has moved the application to a conversation or assessment.</td></tr>
+<tr><td>Closed</td><td>Gray</td><td>Ended: rejected, not selected, withdrawn, or impossible to submit (for example a duplicate of a previously rejected requisition). The reason is always recorded.</td></tr>
+</table>
+
+<h2>5. Operational logic</h2>
+<h3>5.1 The workflow, step by step</h3>
+<ol>
+<li><b>Find.</b> Roles surface from Daily Check sweeps of watched companies, from links Rafael sends, and from job alerts. A role qualifies when the function matches his markets background or an accepted adjacent area, at a level he accepts for that company.</li>
+<li><b>Verify.</b> The role is opened on the company's own website, which becomes the source of record. Title, location, salary, dates and requisition number are taken from that page, overriding any board or alert figures. Before any resume work at a company where he has applied before, Gmail is checked for a prior application to the same requisition, because portals block duplicates of rejected applications.</li>
+<li><b>Record.</b> The company (if new) and the position are added to the tracker and the Sheet the same day, with the company's own link.</li>
+<li><b>Tailor.</b> A resume is built for the position to the standard in section 6, saved in the Drive folder, and the application is created in the tracker and the Sheet with status Resume Tailored.</li>
+<li><b>Prepare the login.</b> Logins are set up when a company joins the watchlist, not on application day, following section 5.2.</li>
+<li><b>Fill.</b> The application is filled with the complete fact sheet (section 5.3) and the company playbook open. The fill stops at the final review step, or, on portals with no review step, before the click that submits.</li>
+<li><b>Submit.</b> Rafael reviews and submits every application himself. No exceptions.</li>
+<li><b>Confirm and record.</b> The confirmation (portal success page or email) is checked, the status becomes Submitted with the time recorded, and the tracker and the Sheet are updated together.</li>
+</ol>
+
+<h3>5.2 Login logic</h3>
+<ul>
+<li>Accounts are per company and per tenant: the same platform (Workday, SuccessFactors, iCIMS) still means a separate login for each company.</li>
+<li>First time on a site, the operator requests a password reset; Rafael opens the email in his own Gmail, sets the password, and saves it on the secure entry card. The browser then signs in with the Vault login. Gmail is never signed into inside the automated browser.</li>
+<li>Rafael reuses one standard password across careers sites; each site still gets its own Vault entry. A rejected login is never retried repeatedly; the reset flow is used instead, to avoid lockouts.</li>
+<li>Some portals need no account at all (Greenhouse, Dayforce guest apply); those are filled as guest and no login is recorded.</li>
+</ul>
+
+<h3>5.3 Standard facts and answers</h3>
+<p>Every fill uses the same fact sheet so applications are consistent: contact details and Westfield, NJ address; the seven role work history with fixed titles and dates (ANZ to September 2026); the three Brazilian degrees with their years; languages (Portuguese native, English fluent, Spanish proficient). Standard answers: authorized to work in the United States, yes; sponsorship now or in the future, no; relatives at the company, no; previously employed, no unless the record says otherwise; salary expectation, the posted range, or its top when one number is required; notice period, none, available immediately; travel, yes. Self identification: male, white, Hispanic or Latino yes, not a veteran, no disability. Where a form cannot record a value (a school lookup that rejects Brazilian universities, a combined race and ethnicity list), the gap is reported to Rafael rather than hidden.</p>
+
+<h3>5.4 Sync and audit rules</h3>
+<ul>
+<li>The Sheet is the database of record; the tracker mirrors it. Any add or status change is written to both in the same working session.</li>
+<li>Periodically the two are audited row by row; discrepancies are fixed in both, using the company's own posting or the confirmation email as the tiebreaker.</li>
+<li>Dates are stored in full and displayed DD/MM/YYYY in lists, and as day and short month (08 Dec) beside the status in the detail panel.</li>
+</ul>
+
+<h3>5.5 Daily Check logic</h3>
+<ul>
+<li>Each company panel shows, in order: the portal link, the login line, the positions count, collapsible notes, the merged positions table with a compact detail form, and the people section.</li>
+<li>Sweeps search each company's own listing page for the agreed functions and levels. LatAm sweeps require Latin America named in the posting itself, or Portuguese or Spanish required for a LatAm facing role. Near misses are reported as near misses and added only when Rafael says so.</li>
+<li>A blocked site (for example an access denied page) is recorded as not checked, never as zero matches.</li>
+</ul>
+
+<h2>6. Resume standard</h2>
+<ul>
+<li>One file per position, named "Rafael Reno - [Company] - [Role] - Resume", PDF, saved in the Drive folder.</li>
+<li>Reverse chronological; company on the left with place and dates at the end of the header line, role underneath; one uniform font and size; two pages, letter size.</li>
+<li>No em dashes anywhere; commas or periods instead. Accented characters only in "Rafael Renó". PDF author is Rafael Renó only.</li>
+<li>Content is tailored to the posting's own language, and nothing is claimed that the record does not support; gaps are stated in the position sheet, never papered over in the resume.</li>
+<li>Every resume is visually checked page by page against the approved Goldman Sachs resume before delivery, including margins and fonts. No exceptions.</li>
+</ul>
+
+<h2>7. Roles</h2>
+<table>
+<tr><th style="width:50%">Operator (Koda)</th><th>Rafael</th></tr>
+<tr><td>Finds and verifies roles, keeps the tracker, the Sheet and Drive in sync, builds tailored resumes, sets up and runs fills to the stop point, checks confirmations, maintains playbooks and this manual.</td><td>Sets and saves every password, reviews prepared applications, submits every application, approves outreach drafts and any message sent in his name, and decides which roles are worth pursuing.</td></tr>
+</table>
+
+<h2>8. Current state, December 9, 2026</h2>
+<p>26 companies on the watchlist. 50 positions in Daily Check. 22 applications: 16 Submitted, 2 Resume Tailored, 2 Found, 2 Closed. Logins saved for 5 companies (Citi, First Citizens Bank, Morgan Stanley, SMBC, Standard Chartered); the rest are set up at first use or need no account. The two open preparation threads are Anthropic (resume and essay awaiting Rafael's review) and Deutsche Bank (resume ready; the careers account still to be created before the fill).</p>
+
+</body></html>

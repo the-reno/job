@@ -1,0 +1,395 @@
+{
+ "majorDimension": "ROWS",
+ "range": "'Daily Check'!A1:J1000",
+ "retrieved_at": {
+  "user_local": "2026-12-09T13:10:37.776162-05:00",
+  "user_timezone": "America/New_York",
+  "utc": "2026-12-09T18:10:37.776162Z"
+ },
+ "values": [
+  [
+   "Company",
+   "Position",
+   "Location",
+   "Salary",
+   "Posting URL",
+   "Date Added"
+  ],
+  [
+   "Goldman Sachs",
+   "FX-as-a-Service (FXaaS) Sales Strat, Vice President",
+   "New York, NY",
+   "$110,000 to $235,000",
+   "https://higher.gs.com/roles/187604",
+   "08/12/2026"
+  ],
+  [
+   "SMBC",
+   "Global Sponsor Coverage, Vice President",
+   "New York, NY",
+   "$225,000",
+   "https://careers.smbcgroup.com/smbc/job/New-York-Global-Sponsor-Coverage-Vice-President-NY-10172/1452967700/",
+   "08/12/2026"
+  ],
+  [
+   "Deutsche Bank",
+   "Senior LATAM Sales/Relationship Manager, ETFs (DWS/Xtrackers)",
+   "New York, NY",
+   "$150,000 - $275,000",
+   "https://careers.db.com/professionals/search-roles/#/professional/job/68320",
+   "04/12/2026"
+  ],
+  [
+   "Deutsche Bank",
+   "US Rates Insurance Sales, Institutional Client Group Rates Sales Americas (Vice President)",
+   "New York, NY",
+   "$170,000 - $210,000",
+   "https://careers.db.com/professionals/search-roles/#/professional/job/75655",
+   "04/12/2026"
+  ],
+  [
+   "Deutsche Bank",
+   "Emerging Markets Trader (Director)",
+   "New York, NY",
+   "$200,000 - $485,000",
+   "https://careers.db.com/professionals/search-roles/#/professional/job/63117",
+   "04/12/2026"
+  ],
+  [
+   "Deutsche Bank",
+   "Foreign Exchange Prime Brokerage, Product Specialist (Vice President)",
+   "New York, NY",
+   "$170,000 - $210,000",
+   "https://careers.db.com/professionals/search-roles/#/professional/job/75237",
+   "04/12/2026"
+  ],
+  [
+   "Deutsche Bank",
+   "Flow FX LATAM, Global Emerging Markets Local Markets FX Trader (Director)",
+   "New York, NY",
+   "$200,000 - $485,000",
+   "https://careers.db.com/professionals/search-roles/#/professional/job/76940",
+   "04/12/2026"
+  ],
+  [
+   "Scotiabank",
+   "Associate Director, Loan Capital Markets LatAm",
+   "New York, NY",
+   "$215,000",
+   "https://jobs.scotiabank.com/job/New-York-City-Associate-Director-NY-10281/608641117/",
+   "04/12/2026"
+  ],
+  [
+   "Curtiss-Wright",
+   "Treasury Analyst, Sr (JR14158)",
+   "Parsippany, NJ",
+   "$75,000 to $95,000",
+   "https://curtisswright.wd1.myworkdayjobs.com/en-US/CW_External_Career_Site/details/Treasury-Analyst--Sr_JR14158",
+   "07/12/2026"
+  ],
+  [
+   "MUFG",
+   "Derivatives/Middle Office Trade Support, Associate/AVP",
+   "New York, NY",
+   "$101,000 to $122,000",
+   "https://mufgub.wd3.myworkdayjobs.com/en-US/MUFG-Careers/job/New-York-NY/Derivatives-Middle-Office-Trade-Support_10078050-WD",
+   "07/12/2026"
+  ],
+  [
+   "MUFG",
+   "Corporate & Commercial Loan Middle Office, Vice President",
+   "Tampa, FL",
+   "$110,000 to $139,000",
+   "https://mufgub.wd3.myworkdayjobs.com/en-US/MUFG-Careers/job/Tampa-FL/Corporate---Commercial-Loan-Middle-Office--Vice-President_10080723-WD",
+   "07/12/2026"
+  ],
+  [
+   "MUFG",
+   "Vice President, MBS Sales",
+   "New York, NY",
+   "$200,000 to $240,000",
+   "https://mufgub.wd3.myworkdayjobs.com/en-US/MUFG-Careers/job/New-York-NY/Vice-President--MBS-Sales_10080340-WD-1",
+   "07/12/2026"
+  ],
+  [
+   "MUFG",
+   "Corporate Banking Relationship Management VP/Director - Global Subsidiary Banking, EMEA Inbound Coverage",
+   "New York, NY",
+   "$165,000 to $250,000",
+   "https://mufgub.wd3.myworkdayjobs.com/en-US/MUFG-Careers/job/New-York-NY/Corporate-Banking-Relationship-Management---Vice-President-Director---Global-Subsidiary-Banking---EMEA-Inbound-Coverage_10080508-WD",
+   "07/12/2026"
+  ],
+  [
+   "MUFG",
+   "CLO Structurer, Vice President",
+   "New York, NY",
+   "$175,000 to $225,000",
+   "https://mufgub.wd3.myworkdayjobs.com/en-US/MUFG-Careers/job/New-York-NY/CLO-Structurer--Vice-President_10080081-WD-1",
+   "07/12/2026"
+  ],
+  [
+   "MUFG",
+   "Vice President, Treasury Relationship Manager Sales FIG",
+   "New York, NY",
+   "$117,000 to $190,000",
+   "https://mufgub.wd3.myworkdayjobs.com/en-US/MUFG-Careers/job/New-York-NY/VP-TRM-Sales-FIG_10077345-WD-1",
+   "07/12/2026"
+  ],
+  [
+   "MUFG",
+   "Structured Finance Vice President - Global Financial Solutions",
+   "New York, NY",
+   "$182,000 to $285,000",
+   "https://mufgub.wd3.myworkdayjobs.com/en-US/MUFG-Careers/job/New-York-NY/Structured-Finance-Vice-President---Global-Financial-Solutions_10078468-WD",
+   "07/12/2026"
+  ],
+  [
+   "MUFG",
+   "Treasury Relationship Manager, Vice President - Sponsor, Growth & Middle Market",
+   "New York, NY",
+   "$158,000 to $190,000",
+   "https://mufgub.wd3.myworkdayjobs.com/en-US/MUFG-Careers/job/New-York-NY/Treasury-Relationship-Manager--Vice-President_10080131-WD-1",
+   "07/12/2026"
+  ],
+  [
+   "MUFG",
+   "Director - Global Financial Solutions",
+   "New York, NY",
+   "$220,000 to $350,000",
+   "https://mufgub.wd3.myworkdayjobs.com/en-US/MUFG-Careers/job/New-York-NY/Director---Global-Financial-Solutions_10076559-WD",
+   "07/12/2026"
+  ],
+  [
+   "MUFG",
+   "Project Finance Loan Syndications, Vice President",
+   "New York, NY",
+   "$210,000 to $275,000",
+   "https://mufgub.wd3.myworkdayjobs.com/en-US/MUFG-Careers/job/New-York-NY/Loan-Syndication--VP_10079418-WD-1",
+   "07/12/2026"
+  ],
+  [
+   "Citibank (Citi)",
+   "FDC Account Manager, Director",
+   "New York, NY",
+   "$170,000 to $300,000",
+   "https://jobs.citi.com/job/new-york/fdc-account-manager-director/287/102161045920",
+   "07/12/2026"
+  ],
+  [
+   "Citibank (Citi)",
+   "Portfolio Construction & Analytics Brazil Lead, VP",
+   "New York, NY",
+   "$175,840 to $263,760",
+   "https://jobs.citi.com/job/new-york/portfolio-construction-and-analytics-brazil-lead-vp-new-york/287/104090428400",
+   "07/12/2026"
+  ],
+  [
+   "Citibank (Citi)",
+   "Fixed Income Structurer (Director; VP welcome)",
+   "New York, NY",
+   "$200,000 to $300,000",
+   "https://jobs.citi.com/job/new-york/fixed-income-structurer/287/102161042784",
+   "07/12/2026"
+  ],
+  [
+   "Citibank (Citi)",
+   "Director, Product Management - FX Payments",
+   "New York, NY",
+   "$170,000 to $300,000",
+   "https://jobs.citi.com/job/new-york/director-product-management-fx-payments/287/104000656560",
+   "07/12/2026"
+  ],
+  [
+   "Citibank (Citi)",
+   "Banker, Vice President - Multinationals",
+   "New York, NY",
+   "$200,000 to $225,000",
+   "https://jobs.citi.com/job/new-york/banker-vice-president-multinationals/287/103267196912",
+   "07/12/2026"
+  ],
+  [
+   "Citibank (Citi)",
+   "Payables Finance Fee Income & Infrastructure Monetization, Director",
+   "New York, NY",
+   "$170,000 to $300,000",
+   "https://jobs.citi.com/job/new-york/payables-finance-fee-income-and-infrastructure-monetization-director/287/100386523136",
+   "07/12/2026"
+  ],
+  [
+   "Citibank (Citi)",
+   "Commercial Bank FX Salesperson",
+   "New York, NY",
+   "$175,000 to $300,000",
+   "https://jobs.citi.com/job/new-york/commercial-bank-fx-salesperson/287/102646165872",
+   "07/12/2026"
+  ],
+  [
+   "Citibank (Citi)",
+   "Services Global Solution Sales Senior Manager, Industrials - Director",
+   "New York, NY",
+   "$200,000 to $300,000",
+   "https://jobs.citi.com/job/new-york/services-global-solution-sales-senior-manager-industrials-director/287/102161048720",
+   "07/12/2026"
+  ],
+  [
+   "Anthropic",
+   "Treasury, FX Risk Management",
+   "New York City, NY",
+   "$300,000 to $385,000",
+   "https://job-boards.greenhouse.io/anthropic/jobs/5497077008",
+   "07/12/2026"
+  ],
+  [
+   "Meta",
+   "Corporate Accounting Manager (Global Treasury Activities)",
+   "Austin, TX / Menlo Park, CA",
+   "$142,000 to $200,000",
+   "https://www.metacareers.com/profile/job_details/2216851339098979/",
+   "08/12/2026"
+  ],
+  [
+   "Meta",
+   "Treasury Manager, Banking Operating Model and Enablement",
+   "Menlo Park, CA",
+   "$149,000 to $212,000",
+   "https://www.metacareers.com/profile/job_details/2029673357682776/",
+   "08/12/2026"
+  ],
+  [
+   "OpenAI",
+   "Lead, Cash Planning & Strategic Operations",
+   "Remote; San Francisco, CA",
+   "",
+   "https://jobs.ashbyhq.com/openai/b65bed61-32f9-470a-a857-51efc4c2cf40",
+   "08/12/2026"
+  ],
+  [
+   "OpenAI",
+   "Head of Treasury Markets",
+   "San Francisco, CA",
+   "$266,000 to $295,000 + equity",
+   "https://jobs.ashbyhq.com/openai",
+   "08/12/2026"
+  ],
+  [
+   "OceanFirst Bank",
+   "CRE Commercial Lender III / Senior Relationship Manager",
+   "Hasbrouck Heights, NJ",
+   "$139,000 to $245,000",
+   "https://myjobsny.usnlx.com/hasbrouck-heights-nj/cre-commercial-lender-iiisenior-relationship-mgr/66A4D7E25ACB421CAF810D0534020C1E/job/",
+   "08/12/2026"
+  ],
+  [
+   "Mizuho",
+   "Vice President, Global Subsidiary Coverage (Business Development VP, Transaction Banking)",
+   "New York, NY",
+   "$110,000 to $160,000",
+   "https://mizuho.wd1.myworkdayjobs.com/en-US/mizuhoamericas/details/Business-Development-VP---Transaction-Banking_R7250",
+   "08/12/2026"
+  ],
+  [
+   "Deutsche Bank",
+   "Trader, Director (GEM Financing, LatAm)",
+   "New York, NY",
+   "$225,000 to $485,000",
+   "https://careers.db.com/professionals/search-roles/#/professional/job/63378",
+   "09/12/2026"
+  ],
+  [
+   "Deutsche Bank",
+   "Trader, Vice President (GEM Financing, LatAm)",
+   "New York, NY",
+   "$187,500 to $307,500",
+   "https://careers.db.com/professionals/search-roles/#/professional/job/63379",
+   "09/12/2026"
+  ],
+  [
+   "Deutsche Bank",
+   "Senior Relationship Manager, LATAM (Private Bank)",
+   "New York, NY / Miami, FL",
+   "$220,000 to $415,000",
+   "https://careers.db.com/professionals/search-roles/#/professional/job/73149",
+   "09/12/2026"
+  ],
+  [
+   "SMBC",
+   "Vice President, Project Finance (Latin America clients)",
+   "New York, NY",
+   "$148,054 to $200,000",
+   "https://careers.smbcgroup.com/smbc/job/New-York-Vice-President%2C-Project-Finance-NY-10172/1453768200/",
+   "09/12/2026"
+  ],
+  [
+   "Scotiabank",
+   "Director, Counterparty Credit Risk, Latin America (LATAM) Lead",
+   "New York, NY",
+   "$185,400 to $310,600",
+   "https://jobs.scotiabank.com/job/New-York-City-Director%2C-Counterparty-Credit-Risk%2C-Latin-America-%28LATAM%29-Lead%2C-Global-Risk-Management-NY-10281/607227317/",
+   "09/12/2026"
+  ],
+  [
+   "CastleOak Securities",
+   "VP, Institutional Liquidity Solutions Sales",
+   "New York, NY",
+   "$125,000 to $175,000",
+   "https://job-boards.greenhouse.io/castleoaksecurities/jobs/6214353004",
+   "09/12/2026"
+  ],
+  [
+   "Corpay",
+   "Senior Sales Executive, Private Markets (Cross Border)",
+   "New York, NY",
+   "$118,300 to $150,000 + OTE",
+   "https://jobs.dayforcehcm.com/en-US/corpay/CANDIDATEPORTAL/jobs/56921",
+   "09/12/2026"
+  ],
+  [
+   "Natixis",
+   "Project Finance",
+   "Originator, Infra (VP or Director)",
+   "New York, NY",
+   "VP $190,000 to $220,000; Director $225,000 to $260,000",
+   "09/12/2026",
+   "",
+   "",
+   "https://recrutement.natixis.com/en/job/originator-infra-vp-or-director",
+   "Ref WORKDAY_JR01207. Infra project debt origination, Americas, LatAm focus, Spanish required. Adjacent fit (hedging side, not origination)."
+  ],
+  [
+   "Natixis",
+   "Project Finance",
+   "Originator, Infra & Energy Finance, VP",
+   "New York, NY",
+   "$175,000 to $220,000",
+   "09/12/2026",
+   "",
+   "",
+   "https://recrutement.natixis.com/en/job/originator-infra-energy-finance-vp-2",
+   "Ref 22779. Infra and energy debt origination across the Americas, Spanish noted. Adjacent fit."
+  ],
+  [
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "Vanguard",
+   "EM Trading"
+  ],
+  [
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "MUFG",
+   "Corporate Banking"
+  ]
+ ]
+}
